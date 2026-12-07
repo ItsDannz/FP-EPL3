@@ -2,6 +2,9 @@ import os
 import secrets
 
 from flask import Flask
+from flask_wtf.csrf import CSRFProtect
+
+csrf = CSRFProtect()
 
 
 def create_app(test_config=None):
@@ -37,6 +40,8 @@ def create_app(test_config=None):
 
     # ensure the instance folder exists
     os.makedirs(app.instance_path, exist_ok=True)
+
+    csrf.init_app(app)
 
     # register the database commands
     from . import db

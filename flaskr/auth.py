@@ -15,6 +15,12 @@ from .db import get_db
 
 bp = Blueprint("auth", __name__, url_prefix="/auth")
 
+USERNAME_MIN_LENGTH = 3
+USERNAME_MAX_LENGTH = 32
+PASSWORD_MIN_LENGTH = 8
+PASSWORD_MAX_LENGTH = 128
+_DUMMY_PASSWORD_HASH = generate_password_hash("dummy-timing-equalizer")
+
 
 def login_required(view):
     """View decorator that redirects anonymous users to the login page."""
@@ -53,7 +59,7 @@ def register():
     password for security.
     """
     if request.method == "POST":
-        username = request.form.get("username", "")
+        username = request.form.get("username", "").strip()
         password = request.form.get("password", "")
         db = get_db()
         error = None
@@ -62,6 +68,16 @@ def register():
             error = "Username is required."
         elif not password:
             error = "Password is required."
+        elif not (USERNAME_MIN_LENGTH <= len(username) <= USERNAME_MAX_LENGTH):
+            error = (
+                f"Username must be between {USERNAME_MIN_LENGTH}"
+                f" and {USERNAME_MAX_LENGTH} characters."
+            )
+        elif not (PASSWORD_MIN_LENGTH <= len(password) <= PASSWORD_MAX_LENGTH):
+            error = (
+                f"Password must be between {PASSWORD_MIN_LENGTH}"
+                f" and {PASSWORD_MAX_LENGTH} characters."
+            )
 
         if error is None:
             try:
@@ -87,7 +103,7 @@ def register():
 def login():
     """Log in a registered user by adding the user id to the session."""
     if request.method == "POST":
-        username = request.form.get("username", "")
+        username = request.form.get("username", "").strip()
         password = request.form.get("password", "")
         db = get_db()
         error = None
@@ -96,9 +112,13 @@ def login():
         ).fetchone()
 
         if user is None:
-            error = "Incorrect username."
-        elif not check_password_hash(user["password"], password):
-            error = "Incorrect password."
+            # Equalize response timing to avoid leaking whether username exists.
+            check_password_hash(_DUMMY_PASSWORD_HASH, password[:PASSWORD_MAX_LENGTH])
+            error = "Incorrect username or password."
+        elif len(password) > PASSWORD_MAX_LENGTH or not check_password_hash(
+            user["password"], password
+        ):
+            error = "Incorrect username or password."
 
         if error is None:
             # store the user id in a new session and return to the index
@@ -111,7 +131,7 @@ def login():
     return render_template("auth/login.html")
 
 
-@bp.route("/logout")
+@bp.route("/logout", methods=("POST",))
 def logout():
     """Clear the current session, including the stored user id."""
     session.clear()
