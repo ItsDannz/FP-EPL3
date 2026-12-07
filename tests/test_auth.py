@@ -12,13 +12,17 @@ def test_register(client, app):
     assert client.get("/auth/register").status_code == 200
 
     # test that successful registration redirects to the login page
-    response = client.post("/auth/register", data={"username": "a", "password": "a"})
+    response = client.post(
+        "/auth/register", data={"username": "newuser", "password": "password123"}
+    )
     assert response.headers["Location"] == "/auth/login"
 
     # test that the user was inserted into the database
     with app.app_context():
         assert (
-            get_db().execute("SELECT * FROM user WHERE username = 'a'").fetchone()
+            get_db()
+            .execute("SELECT id, username FROM user WHERE username = 'newuser'")
+            .fetchone()
             is not None
         )
 
@@ -27,8 +31,13 @@ def test_register(client, app):
     ("username", "password", "message"),
     (
         ("", "", b"Username is required."),
-        ("a", "", b"Password is required."),
-        ("test", "test", b"already registered"),
+        ("   ", "password123", b"Username is required."),
+        ("ab", "", b"Password is required."),
+        ("ab", "password123", b"Username must be between 3 and 32 characters."),
+        ("u" * 33, "password123", b"Username must be between 3 and 32 characters."),
+        ("validuser", "short", b"Password must be between 8 and 128 characters."),
+        ("validuser", "p" * 129, b"Password must be between 8 and 128 characters."),
+        ("test", "password123", b"already registered"),
     ),
 )
 def test_register_validate_input(client, username, password, message):
@@ -57,12 +66,14 @@ def test_login(client, auth):
 
 
 @pytest.mark.parametrize(
-    ("username", "password", "message"),
-    (("a", "test", b"Incorrect username."), ("test", "a", b"Incorrect password.")),
+    ("username", "password"),
+    (("nonexistent", "test"), ("test", "wrongpassword")),
 )
-def test_login_validate_input(auth, username, password, message):
+def test_login_validate_input(auth, username, password):
     response = auth.login(username, password)
-    assert message in response.data
+    assert b"Incorrect username or password." in response.data
+    assert b"Incorrect username." not in response.data
+    assert b"Incorrect password." not in response.data
 
 
 @pytest.mark.parametrize(
@@ -70,8 +81,8 @@ def test_login_validate_input(auth, username, password, message):
     (
         ("/auth/register", {}, b"Username is required."),
         ("/auth/register", {"username": "newuser"}, b"Password is required."),
-        ("/auth/login", {}, b"Incorrect username."),
-        ("/auth/login", {"username": "test"}, b"Incorrect password."),
+        ("/auth/login", {}, b"Incorrect username or password."),
+        ("/auth/login", {"username": "test"}, b"Incorrect username or password."),
     ),
 )
 def test_missing_form_fields_validate_instead_of_400(client, path, data, message):
@@ -96,5 +107,8 @@ def test_logout(client, auth):
     auth.login()
 
     with client:
-        auth.logout()
+        assert client.get("/auth/logout").status_code == 405
+        response = auth.logout()
+        assert response.status_code == 302
+        assert response.headers["Location"] == "/"
         assert "user_id" not in session

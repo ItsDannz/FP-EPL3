@@ -45,10 +45,20 @@ installing Flaskr::
 Run
 ---
 
-.. code-block:: text
+Set a strong ``SECRET_KEY`` environment variable before starting the app
+(required when not running under ``TESTING=True``):
 
+.. code-block:: bash
+
+    $ export SECRET_KEY="$(python -c 'import secrets; print(secrets.token_hex(32))')"
     $ flask --app flaskr init-db
     $ flask --app flaskr run --debug
+
+On Windows PowerShell::
+
+    $env:SECRET_KEY = (python -c "import secrets; print(secrets.token_hex(32))")
+    flask --app flaskr init-db
+    flask --app flaskr run --debug
 
 Open http://127.0.0.1:5000 in a browser.
 
