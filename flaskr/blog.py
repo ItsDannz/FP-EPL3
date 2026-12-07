@@ -12,26 +12,47 @@ from .db import get_db
 
 bp = Blueprint("blog", __name__)
 
+# Refactor4
+POSTS_PER_PAGE = 50
+# Refactor5
+TITLE_MAX_LENGTH = 200
+BODY_MAX_LENGTH = 10_000
 
+
+# Refactor4
 @bp.route("/")
 def index():
-    """Show all the posts, most recent first."""
+    """Show posts page by page, most recent first."""
     db = get_db()
+    total = db.execute("SELECT COUNT(*) FROM post").fetchone()[0]
+    pages = max(1, (total + POSTS_PER_PAGE - 1) // POSTS_PER_PAGE)
+    page = request.args.get("page", 1, type=int)
+    page = min(max(page, 1), pages)
     posts = db.execute(
         "SELECT p.id, title, body, created, author_id, username"
         " FROM post p JOIN user u ON p.author_id = u.id"
-        " ORDER BY created DESC"
+        " ORDER BY p.created DESC, p.id DESC"
+        " LIMIT ? OFFSET ?",
+        (POSTS_PER_PAGE, (page - 1) * POSTS_PER_PAGE),
     ).fetchall()
-    return render_template("blog/index.html", posts=posts)
+    return render_template(
+        "blog/index.html",
+        posts=posts,
+        page=page,
+        pages=pages,
+        has_prev=page > 1,
+        has_next=page < pages,
+    )
 
 
-def get_post(id, check_author=True):
+# Refactor6
+def get_post(post_id, check_author=True):
     """Get a post and its author by id.
 
     Checks that the id exists and optionally that the current user is
     the author.
 
-    :param id: id of post to get
+    :param post_id: id of post to get
     :param check_author: require the current user to be the author
     :return: the post with author information
     :raise 404: if a post with the given id doesn't exist
@@ -43,13 +64,13 @@ def get_post(id, check_author=True):
             "SELECT p.id, title, body, created, author_id, username"
             " FROM post p JOIN user u ON p.author_id = u.id"
             " WHERE p.id = ?",
-            (id,),
+            (post_id,),
         )
         .fetchone()
     )
 
     if post is None:
-        abort(404, f"Post id {id} doesn't exist.")
+        abort(404, f"Post id {post_id} doesn't exist.")
 
     if check_author and post["author_id"] != g.user["id"]:
         abort(403)
@@ -57,17 +78,30 @@ def get_post(id, check_author=True):
     return post
 
 
+# Refactor5
+def validate_post(title, body):
+    """Return a validation error for the post fields, or None if valid."""
+    if not title:
+        return "Title is required."
+
+    if len(title) > TITLE_MAX_LENGTH:
+        return f"Title must be at most {TITLE_MAX_LENGTH} characters."
+
+    if len(body) > BODY_MAX_LENGTH:
+        return f"Body must be at most {BODY_MAX_LENGTH} characters."
+
+    return None
+
+
 @bp.route("/create", methods=("GET", "POST"))
 @login_required
 def create():
     """Create a new post for the current user."""
     if request.method == "POST":
-        title = request.form["title"]
-        body = request.form["body"]
-        error = None
-
-        if not title:
-            error = "Title is required."
+        # Refactor5
+        title = request.form.get("title", "")
+        body = request.form.get("body", "")
+        error = validate_post(title, body)
 
         if error is not None:
             flash(error)
@@ -90,12 +124,10 @@ def update(id):
     post = get_post(id)
 
     if request.method == "POST":
-        title = request.form["title"]
-        body = request.form["body"]
-        error = None
-
-        if not title:
-            error = "Title is required."
+        # Refactor5
+        title = request.form.get("title", "")
+        body = request.form.get("body", "")
+        error = validate_post(title, body)
 
         if error is not None:
             flash(error)

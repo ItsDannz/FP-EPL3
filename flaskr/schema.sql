@@ -1,8 +1,10 @@
 -- Initialize the database.
 -- Drop any existing data and create empty tables.
 
-DROP TABLE IF EXISTS user;
+-- Refactor1
+-- Drop the child table first so foreign keys do not block the reset.
 DROP TABLE IF EXISTS post;
+DROP TABLE IF EXISTS user;
 
 CREATE TABLE user (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -18,3 +20,7 @@ CREATE TABLE post (
   body TEXT NOT NULL,
   FOREIGN KEY (author_id) REFERENCES user (id)
 );
+
+-- Refactor3
+CREATE INDEX idx_post_created ON post (created DESC);
+CREATE INDEX idx_post_author ON post (author_id);

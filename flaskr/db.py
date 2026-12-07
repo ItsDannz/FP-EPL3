@@ -16,6 +16,9 @@ def get_db():
             current_app.config["DATABASE"], detect_types=sqlite3.PARSE_DECLTYPES
         )
         g.db.row_factory = sqlite3.Row
+        # Refactor1
+        # SQLite does not enforce foreign keys unless asked per connection.
+        g.db.execute("PRAGMA foreign_keys = ON")
 
     return g.db
 
@@ -30,8 +33,9 @@ def close_db(e=None):
         db.close()
 
 
+# Refactor2
 def init_db():
-    """Clear existing data and create new tables."""
+    """Drop existing tables and create a fresh schema."""
     db = get_db()
 
     with current_app.open_resource("schema.sql") as f:

@@ -25,4 +25,17 @@
       <hr>
     {% endif %}
   {% endfor %}
+
+  {# Refactor4 #}
+  {% if has_prev or has_next %}
+    <nav class="pagination" aria-label="Post pages">
+      {% if has_prev %}
+        <a class="action" href="{{ url_for('blog.index', page=page - 1) }}">Newer</a>
+      {% endif %}
+      <span>Page {{ page }} of {{ pages }}</span>
+      {% if has_next %}
+        <a class="action" href="{{ url_for('blog.index', page=page + 1) }}">Older</a>
+      {% endif %}
+    </nav>
+  {% endif %}
 {% endblock %}
