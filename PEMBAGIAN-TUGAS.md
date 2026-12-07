@@ -4,9 +4,9 @@ Dokumen ini untuk tim **3 orang**:
 
 | Orang | Peran | File yang dipegang |
 |---|---|---|
-| **Orang 1** | Auth & Keamanan | `flaskr/auth.py`, `flaskr/__init__.py`, test auth |
-| **Orang 2** | Post, Database & Kualitas | `flaskr/blog.py`, `flaskr/db.py`, `flaskr/schema.sql`, test post/db |
-| **Orang 3** (tambahan) | Modernisasi UI/UX | `flaskr/templates/**`, `flaskr/static/**` |
+| **Aji** | Auth & Keamanan | `flaskr/auth.py`, `flaskr/__init__.py`, test auth |
+| **Faras** | Post, Database & Kualitas | `flaskr/blog.py`, `flaskr/db.py`, `flaskr/schema.sql`, test post/db |
+| **Hazza** (tambahan) | Modernisasi UI/UX | `flaskr/templates/**`, `flaskr/static/**` |
 
 Target akhir: aplikasi login + postingan yang aman, teruji, dan tampilannya modern (referensi X/Twitter).
 
