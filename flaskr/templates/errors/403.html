@@ -1,4 +1,3 @@
-{# Refactor7 #}
 {% extends 'base.html' %}
 
 {% block header %}
@@ -6,6 +5,12 @@
 {% endblock %}
 
 {% block content %}
-  <p>You do not have permission to do that.</p>
-  <p><a href="{{ url_for('blog.index') }}">Back to home</a></p>
+  <div class="error-wrap">
+    <div class="error-card">
+      <span class="error-code error-code-danger">ERROR 403</span>
+      <h2>Access Denied</h2>
+      <p>You do not have permission to edit or delete this post.</p>
+      <a class="btn btn-primary" href="{{ url_for('blog.index') }}">Back to home</a>
+    </div>
+  </div>
 {% endblock %}
