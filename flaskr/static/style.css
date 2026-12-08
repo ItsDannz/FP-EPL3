@@ -15,6 +15,8 @@
   --accent-text: #ffffff;
   --danger: #dc2626;
   --danger-hover: #b91c1c;
+  --danger-solid-hover: #dc2626;
+  --danger-solid-active: #b91c1c;
   --danger-soft: rgba(220, 38, 38, 0.09);
   --danger-border: rgba(220, 38, 38, 0.28);
   --warning: #b45309;
@@ -48,6 +50,8 @@
   --accent-soft: rgba(29, 155, 240, 0.18);
   --danger: #f43f5e;
   --danger-hover: #e11d48;
+  --danger-solid-hover: #dc2626;
+  --danger-solid-active: #b91c1c;
   --danger-soft: rgba(244, 63, 94, 0.14);
   --danger-border: rgba(244, 63, 94, 0.36);
   --warning: #fbbf24;
@@ -77,6 +81,8 @@
     --accent-soft: rgba(29, 155, 240, 0.18);
     --danger: #f43f5e;
     --danger-hover: #e11d48;
+    --danger-solid-hover: #dc2626;
+    --danger-solid-active: #b91c1c;
     --danger-soft: rgba(244, 63, 94, 0.14);
     --danger-border: rgba(244, 63, 94, 0.36);
     --warning: #fbbf24;
@@ -539,8 +545,14 @@ textarea {
 }
 
 .btn-danger-outline:hover {
-  background: var(--danger);
-  border-color: var(--danger);
+  background: var(--danger-solid-hover);
+  border-color: var(--danger-solid-hover);
+  color: #ffffff;
+}
+
+.btn-danger-outline:active {
+  background: var(--danger-solid-active);
+  border-color: var(--danger-solid-active);
   color: #ffffff;
 }
 
