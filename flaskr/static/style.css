@@ -354,12 +354,13 @@ textarea {
   justify-content: flex-start;
   padding: 10px 10px;
   gap: 10px;
+  border: none;
   color: var(--text-muted);
 }
 
 .btn.btn-logout:hover {
-  color: var(--danger);
-  background: var(--danger-soft);
+  color: var(--text);
+  background: var(--bg-hover);
 }
 
 /* Main Column */
@@ -394,6 +395,31 @@ textarea {
   gap: 12px;
   flex: 1;
   min-width: 0;
+}
+
+.topbar-title-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.topbar-back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  margin-left: -6px;
+  border-radius: var(--radius-pill);
+  color: var(--text);
+  flex-shrink: 0;
+  transition: background-color var(--transition);
+}
+
+.topbar-back:hover {
+  background: var(--bg-hover);
+  text-decoration: none;
 }
 
 .topbar h1 {
@@ -504,6 +530,18 @@ textarea {
 
 .btn-danger:hover {
   background: var(--danger-hover);
+}
+
+.btn-danger-outline {
+  background: transparent;
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.btn-danger-outline:hover {
+  background: var(--danger);
+  border-color: var(--danger);
+  color: #ffffff;
 }
 
 .btn-sm {
@@ -805,7 +843,7 @@ textarea {
   padding: 16px 18px;
   border-radius: var(--radius-md);
   border: 1px solid var(--danger-border);
-  background: var(--danger-soft);
+  background: transparent;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -815,7 +853,8 @@ textarea {
 .danger-zone-copy h2 {
   margin: 0 0 2px;
   font-size: 0.98rem;
-  font-weight: 800;
+  font-weight: 700;
+  letter-spacing: -0.01em;
   color: var(--danger);
 }
 
