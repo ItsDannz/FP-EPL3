@@ -18,9 +18,9 @@
   --danger-soft: rgba(220, 38, 38, 0.09);
   --danger-border: rgba(220, 38, 38, 0.28);
   --warning: #b45309;
-  --flash-bg: #eff6ff;
-  --flash-border: #bfdbfe;
-  --flash-text: #1e40af;
+  --flash-bg: #fef2f2;
+  --flash-border: #fecaca;
+  --flash-text: #b91c1c;
   --avatar-bg: #cfd9de;
   --avatar-fg: #536471;
   --shadow-sm: 0 1px 2px rgba(15, 20, 25, 0.06);
@@ -51,9 +51,9 @@
   --danger-soft: rgba(244, 63, 94, 0.14);
   --danger-border: rgba(244, 63, 94, 0.36);
   --warning: #fbbf24;
-  --flash-bg: rgba(29, 155, 240, 0.16);
-  --flash-border: rgba(29, 155, 240, 0.4);
-  --flash-text: #93c5fd;
+  --flash-bg: rgba(244, 63, 94, 0.14);
+  --flash-border: rgba(244, 63, 94, 0.4);
+  --flash-text: #fda4af;
   --avatar-bg: #2f3336;
   --avatar-fg: #8b98a5;
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
@@ -80,9 +80,9 @@
     --danger-soft: rgba(244, 63, 94, 0.14);
     --danger-border: rgba(244, 63, 94, 0.36);
     --warning: #fbbf24;
-    --flash-bg: rgba(29, 155, 240, 0.16);
-    --flash-border: rgba(29, 155, 240, 0.4);
-    --flash-text: #93c5fd;
+    --flash-bg: rgba(244, 63, 94, 0.14);
+    --flash-border: rgba(244, 63, 94, 0.4);
+    --flash-text: #fda4af;
     --avatar-bg: #2f3336;
     --avatar-fg: #8b98a5;
     --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
@@ -349,14 +349,15 @@ textarea {
   margin: 0;
 }
 
-.btn-logout {
+.btn.btn-logout {
   width: 100%;
   justify-content: flex-start;
-  padding: 10px 14px;
+  padding: 10px 10px;
+  gap: 10px;
   color: var(--text-muted);
 }
 
-.btn-logout:hover {
+.btn.btn-logout:hover {
   color: var(--danger);
   background: var(--danger-soft);
 }
@@ -712,8 +713,8 @@ textarea {
   gap: 12px;
   padding: 18px;
   border-radius: var(--radius-md);
-  border: 1px solid var(--border);
-  background: var(--bg-subtle);
+  border: 1px solid var(--rail-border);
+  background: transparent;
 }
 
 .composer-form {
@@ -841,9 +842,8 @@ textarea {
   max-width: 420px;
   padding: 28px 24px;
   border-radius: var(--radius-md);
-  border: 1px solid var(--border);
-  background: var(--bg-subtle);
-  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--rail-border);
+  background: transparent;
 }
 
 .auth-header {
@@ -1031,7 +1031,7 @@ textarea {
 
   .brand,
   .nav-item,
-  .btn-logout {
+  .btn.btn-logout {
     justify-content: center;
     padding: 12px;
   }
