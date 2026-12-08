@@ -17,11 +17,8 @@
           </div>
           <div class="post-content">
             <header class="post-header">
-              <div>
-                <div class="post-author-row">
-                  <span class="post-author-name">{{ post['username'] }}</span>
-                  <span class="post-author-handle">@{{ post['username'] }}</span>
-                </div>
+              <div class="post-header-text">
+                <h2 class="post-title">{{ post['title'] }}</h2>
                 <div class="post-meta">by {{ post['username'] }} on {{ post['created'].strftime('%Y-%m-%d') }}</div>
               </div>
               {% if g.user and g.user['id'] == post['author_id'] %}
@@ -29,7 +26,6 @@
               {% endif %}
             </header>
 
-            <h2 class="post-title">{{ post['title'] }}</h2>
             {% if post['body'] %}
               <p class="post-body">{{ post['body'] }}</p>
             {% endif %}
