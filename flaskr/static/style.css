@@ -754,6 +754,18 @@ textarea {
   background: transparent;
 }
 
+.composer-author {
+  display: flex;
+  align-items: flex-start;
+  flex-shrink: 0;
+}
+
+.composer-author-meta {
+  display: none;
+  flex-direction: column;
+  min-width: 0;
+}
+
 .composer-form {
   flex: 1;
   min-width: 0;
@@ -1105,7 +1117,7 @@ textarea {
   .main-column {
     border-left: none;
     border-right: none;
-    padding-bottom: 72px;
+    padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px));
   }
 
   .topbar {
@@ -1135,6 +1147,15 @@ textarea {
     padding: 14px;
   }
 
+  .composer-author {
+    align-items: center;
+    gap: 10px;
+  }
+
+  .composer-author-meta {
+    display: flex;
+  }
+
   .danger-zone {
     flex-direction: column;
     align-items: flex-start;
@@ -1149,7 +1170,8 @@ textarea {
     display: flex;
     align-items: center;
     justify-content: space-around;
-    height: 60px;
+    height: calc(60px + env(safe-area-inset-bottom, 0px));
+    padding-bottom: env(safe-area-inset-bottom, 0px);
     background: var(--bg-topbar);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
